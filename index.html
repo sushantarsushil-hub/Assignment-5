@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Tracker</title>
+
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-100">
+
+    <div id="loginPage" class="flex items-center justify-center h-screen">
+
+        <div class="card w-96 bg-white shadow-xl p-6">
+        <div class="text-center">
+            <img src="assets/github-logo.png" class="w-14 mx-auto">
+
+            <h2 class="text-xl font-bold mt-2">Github Issues Tracker</h2>
+            <p class="text-sm text-gray-500 mb-4">Sign in to manage your issues</p>
+        </div>
+       
+        <input id="username" type="text" placeholder="Username" class="input input-bordered w-full mb-3">
+
+        <input id="password" type="password" placeholder="Password" class="input input-bordered w-full mb-3">
+
+        <button onclick="login()" class="btn btn-primary w-full">Sign In</button>
+
+        
+        <p class="text-xs text-center mt-3 text-gray-500">
+            Demo: admin / admin123
+        </p>
+
+
+    </div>
+    </div>
+
+    <div id="mainPage" class="hidden">
+      
+      <div class="navbar bg-white shadow px-6">
+        
+        <div class="flex-1">
+          <h1 class="text-xl font-bold">GitHub Issues Tracker</h1>
+        </div>
+
+        <div class="flex gap-2">
+        <input id="searchText" type="text" placeholder="Search issues..." class="input input-bordered">
+
+        <button onclick="searchIssues()" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="tabs tabs-boxed w-fit mb-4">
+
+            <button id="tabAll" class="tab tab-active" onclick="loadIssues('all')">All</button> 
+
+            <button id="tabOpen" class="tab" onclick="loadIssues('open')">Open</button> 
+
+            <button id="tabClosed" class="tab" onclick="loadIssues('closed')">Closed</button>
+
+        </div>
+
+        <div class="flex justify-between mb-6">
+
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-semibold" id="issueCount">0 Issues</span>
+            </div>
+
+            <div class="flex gap-4 text-sm">
+                <span class="text-green-600 font-semibold">Open</span>
+
+                <span class="text-purple-600 font-semibold">Closed</span>
+            </div>
+        </div>
+
+        
+        <div id="loading" class=" justify-center hidden">
+            <span class="loading loading-spinner loading-lg"></span>
+        </div>
+        
+
+        <div id="issueContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        </div>
+
+      </div>
+
+    </div>
+    
+    <dialog id="issueModal" class="modal">
+        <div class="modal-box">
+            <h3 id="modalTitle" class="font-bold text-lg"></h3>
+
+            <p id="modalDesc" class="py-2"></p>
+            <div class="text-sm space-y-1">
+
+                <p><b>Status:</b><span id="modalStatus"></span></p>
+
+                <p><b>Author:</b><span id="modalAuthor"></span></p>
+              
+              
+                <p><b>Priority:</b><span id="modalPriority"></span></p>
+
+                <p><b>Label:</b><span id="modalLabel"></span></p>
+
+                <p><b>Created:</b><span id="modalDate"></span></p>
+            </div>
+ 
+            <div class="modal-action">
+                <button onclick="issueModal.close()" class="btn">Close</button>
+
+            </div>
+        </div>
+
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
